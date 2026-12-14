@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Página informativa sobre a Detronic Energia Investimentos e Participações S.A.">
+<title>Detronic Energia | Informações Institucionais</title>
+
+<style>
+:root {
+  --navy: #101d32;
+  --blue: #18385b;
+  --gold: #c7a45b;
+  --light: #f4f6f9;
+  --text: #273449;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--light);
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: white;
+}
+nav { display: flex; flex-wrap: wrap; gap: 18px; }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--gold); }
+
+.hero {
+  background: linear-gradient(120deg,#101d32,#23466c);
+  color: white;
+  padding: 90px 7%;
+}
+.hero h1 { font-size: clamp(30px,5vw,48px); }
+.hero p {
+  max-width: 700px;
+  line-height: 1.8;
+  color: #dbe4ef;
+}
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+section { padding: 65px 0; }
+h2 { color: var(--navy); margin-bottom: 25px; }
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 20px #15263a0c;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 18px;
+}
+.info {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  border-left: 4px solid var(--gold);
+}
+.info small {
+  display: block;
+  color: #748096;
+  margin-bottom: 10px;
+}
+.info strong { overflow-wrap: anywhere; }
+
+button,.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #101d32;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 5px 3px;
+}
+button:hover,.btn:hover {
+  background: #dfc27e;
+}
+.secondary {
+  background: var(--navy);
+  color: white;
+}
+.secondary:hover { background: var(--blue); }
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 40px 7%;
+  line-height: 1.8;
+}
+footer a { color: #e6c77d; }
+.notice {
+  font-size: 12px;
+  color: #68758a;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DETRONIC</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#empresa">Empresa</a>
+    <a href="#cadastro">Cadastro</a>
+    <a href="#atividade">Atividade</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <p>IDENTIFICAÇÃO EMPRESARIAL</p>
+    <h1>Detronic Energia Investimentos e Participações S.A.</h1>
+    <p>
+      Página informativa com dados cadastrais públicos,
+      identificação jurídica e canais de consulta da
+      empresa registrada sob o CNPJ 01.095.214/0001-51.
+    </p>
+    <a class="btn" href="#cadastro">Consultar informações</a>
+    <button class="secondary" onclick="copiarCNPJ()">
+      Copiar CNPJ
+    </button>
+  </div>
+</section>
+
+<section id="empresa">
+<div class="container">
+  <h2>Identificação da empresa</h2>
+  <div class="card">
+    <h3>DETRONIC ENERGIA INVESTIMENTOS
+    E PARTICIPAÇÕES S.A.</h3>
+    <p>
+      Razão social identificada em consultas públicas
+      de cadastro empresarial.
+    </p>
+    <p><strong>CNPJ:</strong> 01.095.214/0001-51</p>
+    <p><strong>Data de abertura:</strong> 15/03/1996</p>
+    <p><strong>Natureza jurídica:</strong>
+    Sociedade Anônima Fechada.</p>
+    <p><strong>Situação cadastral:</strong> Ativa,
+    conforme consulta pública.</p>
+  </div>
+</div>
+</section>
+
+<section id="cadastro">
+<div class="container">
+  <h2>Dados cadastrais</h2>
+  <div class="grid">
+
+    <div class="info">
+      <small>CNPJ</small>
+      <strong>01.095.214/0001-51</strong>
+      <br>
+      <button onclick="copiarCNPJ()">Copiar CNPJ</button>
+    </div>
+
+    <div class="info">
+      <small>Razão social</small>
+      <strong>Detronic Energia Investimentos
+      e Participações S.A.</strong>
+    </div>
+
+    <div class="info">
+      <small>Natureza jurídica</small>
+      <strong>2054 - Sociedade Anônima Fechada</strong>
+    </div>
+
+    <div class="info">
+      <small>Data de abertura</small>
+      <strong>15/03/1996</strong>
+    </div>
+
+    <div class="info">
+      <small>Capital social informado</small>
+      <strong>R$ 395.000,00</strong>
+    </div>
+
+    <div class="info">
+      <small>Estabelecimento</small>
+      <strong>Matriz</strong>
+    </div>
+
+    <div class="info">
+      <small>Regime</small>
+      <strong>Não optante pelo Simples Nacional,
+      conforme consulta encontrada</strong>
+    </div>
+
+    <div class="info">
+      <small>País</small>
+      <strong>Brasil</strong>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="atividade">
+<div class="container">
+  <h2>Atividade econômica</h2>
+  <div class="card">
+    <h3>Holding de instituições não financeiras</h3>
+    <p><strong>CNAE:</strong> 6462-0/00</p>
+    <p>
+      A classificação corresponde à atividade de
+      holdings de instituições não financeiras.
+      Essa classificação identifica a atividade
+      econômica principal cadastrada, não sendo
+      suficiente, isoladamente, para descrever
+      todos os serviços efetivamente prestados.
+    </p>
+  </div>
+</div>
+</section>
+
+<section id="contato">
+<div class="container">
+  <h2>Endereço e canais cadastrais</h2>
+
+  <div class="card">
+    <h3>Endereço cadastrado</h3>
+    <p>
+      Rua Ministro Orozimbo Nonato, 102<br>
+      Sala 1308 A, Edifício A<br>
+      Vila da Serra<br>
+      Nova Lima - MG<br>
+      CEP 34006-053
+    </p>
+
+    <button onclick="copiarEndereco()">
+      Copiar endereço
+    </button>
+
+    <a class="btn secondary"
+       target="_blank"
+       rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&query=Rua+Ministro+Orozimbo+Nonato+102+Nova+Lima+MG">
+       Ver localização
+    </a>
+
+    <hr>
+
+    <h3>Contato cadastral publicado</h3>
+
+    <p>
+      Telefone:
+      <a href="tel:+553133273543">(31) 3327-3543</a>
+    </p>
+
+    <p>
+      E-mail:
+      <a href="mailto:financeiro@detronicenergia.com">
+      financeiro@detronicenergia.com</a>
+    </p>
+
+    <a class="btn"
+       href="mailto:financeiro@detronicenergia.com">
+       Enviar e-mail
+    </a>
+
+    <a class="btn secondary"
+       href="tel:+553133273543">
+       Ligar
+    </a>
+  </div>
+</div>
+</section>
+
+<section id="consultas">
+<div class="container">
+  <h2>Consultas e informações públicas</h2>
+  <div class="card">
+    <p>
+      Consulte os dados cadastrais e confirme
+      as informações diretamente nas fontes
+      responsáveis.
+    </p>
+
+    <a class="btn"
+       target="_blank"
+       rel="noopener"
+       href="https://www.gov.br/receitafederal/pt-br">
+       Receita Federal
+    </a>
+
+    <a class="btn secondary"
+       target="_blank"
+       rel="noopener"
+       href="https://casadosdados.com.br/solucao/cnpj/detronic-energia-investimentos-e-participacoes-ltda-01095214000151">
+       Consulta cadastral
+    </a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h2 style="color:white">DETRONIC</h2>
+    <p>Identificação empresarial e informações cadastrais.</p>
+    <p>CNPJ: 01.095.214/0001-51</p>
+    <p>Nova Lima - Minas Gerais - Brasil</p>
+
+    <p class="notice" style="color:#bdc8d6">
+      Esta página é um modelo informativo independente.
+      Não constitui declaração de que seja o site oficial
+      da empresa ou de que seu responsável tenha autorização
+      para representá-la. As informações devem ser
+      confirmadas junto à Receita Federal e à própria empresa.
+    </p>
+
+    <p>© <span id="ano"></span> - Página informativa.</p>
+  </div>
+</footer>
+
+<script>
+function copiar(texto) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(texto)
+      .then(() => alert("Informação copiada!"))
+      .catch(() => alert("Não foi possível copiar."));
+  } else {
+    const campo = document.createElement("textarea");
+    campo.value = texto;
+    document.body.appendChild(campo);
+    campo.select();
+    document.execCommand("copy");
+    campo.remove();
+    alert("Informação copiada!");
+  }
+}
+
+function copiarCNPJ() {
+  copiar("01.095.214/0001-51");
+}
+
+function copiarEndereco() {
+  copiar("Rua Ministro Orozimbo Nonato, 102, Sala 1308 A, Vila da Serra, Nova Lima - MG, CEP 34006-053");
+}
+
+document.getElementById("ano").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
