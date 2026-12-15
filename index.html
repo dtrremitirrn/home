@@ -1,381 +1,875 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Página informativa sobre a Detronic Energia Investimentos e Participações S.A.">
-<title>Detronic Energia | Informações Institucionais</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D3 Tzi Desenvolvimento Fundo de Investimento Imobiliário</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0a2540;
+      --accent: #c9a227;
+      --accent-light: #e8c547;
+      --text-muted: #6b7c93;
+    }
 
-<style>
-:root {
-  --navy: #101d32;
-  --blue: #18385b;
-  --gold: #c7a45b;
-  --light: #f4f6f9;
-  --text: #273449;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--text);
-  background: var(--light);
-}
-header {
-  background: var(--navy);
-  color: white;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: white;
-}
-nav { display: flex; flex-wrap: wrap; gap: 18px; }
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-nav a:hover { color: var(--gold); }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.hero {
-  background: linear-gradient(120deg,#101d32,#23466c);
-  color: white;
-  padding: 90px 7%;
-}
-.hero h1 { font-size: clamp(30px,5vw,48px); }
-.hero p {
-  max-width: 700px;
-  line-height: 1.8;
-  color: #dbe4ef;
-}
-.container {
-  width: 88%;
-  max-width: 1150px;
-  margin: auto;
-}
-section { padding: 65px 0; }
-h2 { color: var(--navy); margin-bottom: 25px; }
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 25px;
-  box-shadow: 0 4px 20px #15263a0c;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 18px;
-}
-.info {
-  background: white;
-  padding: 22px;
-  border-radius: 10px;
-  border-left: 4px solid var(--gold);
-}
-.info small {
-  display: block;
-  color: #748096;
-  margin-bottom: 10px;
-}
-.info strong { overflow-wrap: anywhere; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      overflow-x: hidden;
+    }
 
-button,.btn {
-  display: inline-block;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 6px;
-  background: var(--gold);
-  color: #101d32;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  margin: 5px 3px;
-}
-button:hover,.btn:hover {
-  background: #dfc27e;
-}
-.secondary {
-  background: var(--navy);
-  color: white;
-}
-.secondary:hover { background: var(--blue); }
-footer {
-  background: var(--navy);
-  color: white;
-  padding: 40px 7%;
-  line-height: 1.8;
-}
-footer a { color: #e6c77d; }
-.notice {
-  font-size: 12px;
-  color: #68758a;
-  line-height: 1.7;
-  margin-top: 20px;
-}
-</style>
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 37, 64, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #fff !important;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-brand span {
+      color: var(--accent);
+    }
+
+    .navbar .nav-link {
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1.2rem !important;
+      transition: color 0.3s ease;
+    }
+
+    .navbar .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0a2540 0%, #123a5c 50%, #0d2f4a 100%);
+      padding: 160px 0 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1.15rem;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero .badge-hero {
+      display: inline-block;
+      background: rgba(201, 162, 39, 0.15);
+      color: var(--accent-light);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0a2540;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-light);
+      color: #0a2540;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201, 162, 39, 0.35);
+    }
+
+    .btn-outline-light-custom {
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    .btn-outline-light-custom:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(201, 162, 39, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      background: #fff;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      position: relative;
+      z-index: 2;
+      margin-top: -40px;
+      border-radius: 16px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 10px 40px rgba(10, 37, 64, 0.08);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0.5rem 1rem;
+    }
+
+    .stat-item .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.25rem;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 50px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 0 auto;
+    }
+
+    /* Sections */
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* Info cards */
+    .info-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(10, 37, 64, 0.08);
+      border-color: rgba(201, 162, 39, 0.2);
+    }
+
+    .info-card .icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(201, 162, 39, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .info-card h5 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Registration table */
+    .reg-table {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .reg-table .table {
+      margin-bottom: 0;
+    }
+
+    .reg-table .table th {
+      background: #f8f9fb;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .reg-table .table td {
+      padding: 1rem 1.5rem;
+      font-size: 0.95rem;
+      color: #2d3748;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      vertical-align: middle;
+    }
+
+    .reg-table .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .reg-table .table td:first-child {
+      font-weight: 600;
+      color: var(--primary);
+      width: 35%;
+    }
+
+    .badge-ativa {
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: linear-gradient(135deg, #f8f9fb 0%, #eef1f6 100%);
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      box-shadow: 0 12px 35px rgba(10, 37, 64, 0.1);
+    }
+
+    .contact-card .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card h6 {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .contact-card a:hover {
+      color: var(--primary);
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0a2540;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 60px 0 0;
+    }
+
+    .footer h5 {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    .footer .footer-brand {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .footer .footer-brand span {
+      color: var(--accent);
+    }
+
+    .footer p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.5rem 0;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* Privacy Modal */
+    .modal-content {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 20px 60px rgba(10, 37, 64, 0.2);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 1.5rem 2rem;
+    }
+
+    .modal-header .modal-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .modal-body {
+      padding: 2rem;
+      max-height: 60vh;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: #4a5568;
+    }
+
+    .modal-body h6 {
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-body p {
+      margin-bottom: 1rem;
+    }
+
+    .modal-body ul {
+      margin-bottom: 1rem;
+      padding-left: 1.2rem;
+    }
+
+    .modal-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 1.2rem 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero {
+        padding: 130px 0 100px;
+      }
+
+      .stat-divider {
+        display: none;
+      }
+
+      .stat-item {
+        padding: 0.8rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .reg-table .table td:first-child {
+        width: 45%;
+      }
+
+      .stats-bar {
+        margin-top: -30px;
+        padding: 1.5rem 0.5rem;
+      }
+
+      .stat-item .stat-value {
+        font-size: 1.3rem;
+      }
+
+      .stat-item .stat-label {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">DETRONIC</div>
-  <nav>
-    <a href="#inicio">Início</a>
-    <a href="#empresa">Empresa</a>
-    <a href="#cadastro">Cadastro</a>
-    <a href="#atividade">Atividade</a>
-    <a href="#contato">Contato</a>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">D3<span>TZI</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#registro">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-accent btn-sm px-4" href="#contato">Fale Conosco</a>
+          </li>
+        </ul>
+      </div>
+    </div>
   </nav>
-</header>
 
-<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="badge-hero">Fundo de Investimento Imobiliário</div>
+          <h1>D3 Tzi Desenvolvimento<br><span>Fundo de Investimento Imobiliário</span></h1>
+          <p class="mt-4">Estrutura sólida e transparente para investimentos no setor imobiliário, com governança corporativa e conformidade regulatória.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#registro" class="btn btn-accent">Ver Informações</a>
+            <a href="#contato" class="btn btn-outline-light-custom">Entre em Contato</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="text-center">
+            <div style="width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%); margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(201,162,39,0.2);">
+              <div style="width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,39,0.18) 0%, transparent 70%); display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-building" style="font-size: 4rem; color: var(--accent);"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="hero" id="inicio">
-  <div class="container">
-    <p>IDENTIFICAÇÃO EMPRESARIAL</p>
-    <h1>Detronic Energia Investimentos e Participações S.A.</h1>
-    <p>
-      Página informativa com dados cadastrais públicos,
-      identificação jurídica e canais de consulta da
-      empresa registrada sob o CNPJ 01.095.214/0001-51.
-    </p>
-    <a class="btn" href="#cadastro">Consultar informações</a>
-    <button class="secondary" onclick="copiarCNPJ()">
-      Copiar CNPJ
-    </button>
+  <!-- STATS BAR -->
+  <div class="stats-bar reveal">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-value">Ativa</div>
+            <div class="stat-label">Situação Cadastral</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-value">2023</div>
+            <div class="stat-label">Ano de Abertura</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-value">São Paulo</div>
+            <div class="stat-label">Sede</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-value">FII</div>
+            <div class="stat-label">Natureza Jurídica</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</section>
 
-<section id="empresa">
-<div class="container">
-  <h2>Identificação da empresa</h2>
-  <div class="card">
-    <h3>DETRONIC ENERGIA INVESTIMENTOS
-    E PARTICIPAÇÕES S.A.</h3>
-    <p>
-      Razão social identificada em consultas públicas
-      de cadastro empresarial.
-    </p>
-    <p><strong>CNPJ:</strong> 01.095.214/0001-51</p>
-    <p><strong>Data de abertura:</strong> 15/03/1996</p>
-    <p><strong>Natureza jurídica:</strong>
-    Sociedade Anônima Fechada.</p>
-    <p><strong>Situação cadastral:</strong> Ativa,
-    conforme consulta pública.</p>
+  <!-- REGISTRO -->
+  <section class="section" id="registro">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8">
+          <h2 class="section-title reveal">Informações de Registro</h2>
+          <p class="section-subtitle reveal">Dados cadastrais oficiais do fundo, conforme registro na Receita Federal do Brasil.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="reg-table reveal">
+            <table class="table">
+              <tbody>
+                <tr>
+                  <td>CNPJ</td>
+                  <td><strong>52.589.406/0001-55</strong></td>
+                </tr>
+                <tr>
+                  <td>Razão Social</td>
+                  <td>D3 Tzi Desenvolvimento Fundo de Investimento Imobiliário</td>
+                </tr>
+                <tr>
+                  <td>Data da Abertura</td>
+                  <td>19/10/2023</td>
+                </tr>
+                <tr>
+                  <td>Porte</td>
+                  <td>Sem Enquadramento</td>
+                </tr>
+                <tr>
+                  <td>Natureza Jurídica</td>
+                  <td>Clube/Fundo de Investimento</td>
+                </tr>
+                <tr>
+                  <td>Tipo</td>
+                  <td>Matriz</td>
+                </tr>
+                <tr>
+                  <td>Situação</td>
+                  <td><span class="badge-ativa"><i class="bi bi-check-circle me-1"></i>Ativa</span></td>
+                </tr>
+                <tr>
+                  <td>Data Situação Cadastral</td>
+                  <td>19/10/2023</td>
+                </tr>
+                <tr>
+                  <td>Regime Tributário</td>
+                  <td>MEI: Não optante</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="info-card reveal mb-4">
+            <div class="icon-wrapper"><i class="bi bi-geo-alt"></i></div>
+            <h5>Localização</h5>
+            <p>Rua Funchal, 418<br>Andar 32 — Vila Olímpia<br>São Paulo — SP<br>CEP: 04551-060</p>
+          </div>
+          <div class="info-card reveal">
+            <div class="icon-wrapper"><i class="bi bi-envelope"></i></div>
+            <h5>Correspondência</h5>
+            <p>D3 Tzi Desenvolvimento Fundo de Investimento Imobiliário<br>Rua Funchal 418, Andar 32<br>Vila Olímpia — São Paulo/SP<br>CEP: 04551-060</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section contact-section" id="contato">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-8">
+          <h2 class="section-title reveal">Entre em Contato</h2>
+          <p class="section-subtitle reveal">Estamos à disposição para esclarecer dúvidas e fornecer informações sobre o fundo.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="contact-card reveal">
+            <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+            <h6>E-mail</h6>
+            <a href="mailto:contato@meritodtvm.com.br">contato@meritodtvm.com.br</a>
+            <p class="mt-2">Resposta em até 24h úteis</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="contact-card reveal">
+            <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+            <h6>Telefone</h6>
+            <a href="tel:+551133862555">(11) 3386-2555</a>
+            <p class="mt-2">Atendimento em horário comercial</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="contact-card reveal">
+            <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+            <h6>Endereço</h6>
+            <a href="https://maps.google.com/?q=Rua+Funchal+418+São+Paulo" target="_blank">Rua Funchal, 418 — Andar 32</a>
+            <p class="mt-2">Vila Olímpia, São Paulo — SP</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">D3<span>TZI</span></div>
+          <p>D3 Tzi Desenvolvimento Fundo de Investimento Imobiliário<br>CNPJ: 52.589.406/0001-55</p>
+          <p class="mt-2">Fundo de investimento imobiliário registrado e ativo, com atuação no desenvolvimento de empreendimentos no setor imobiliário.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>Navegação</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#registro">Registro</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h5>Contato</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="mailto:contato@meritodtvm.com.br">contato@meritodtvm.com.br</a></li>
+            <li><a href="tel:+551133862555">(11) 3386-2555</a></li>
+            <li>Rua Funchal, 418 — Andar 32</li>
+            <li>Vila Olímpia — São Paulo/SP</li>
+            <li>CEP: 04551-060</li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h5>Legal</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Política de Privacidade</a></li>
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Termos de Uso</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>&copy; 2025 D3 Tzi Desenvolvimento Fundo de Investimento Imobiliário. Todos os direitos reservados.</span>
+        <span>CNPJ: 52.589.406/0001-55</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-shield-lock me-2"></i>Política de Privacidade</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p>A <strong>D3 Tzi Desenvolvimento Fundo de Investimento Imobiliário</strong>, inscrita no CNPJ sob o nº 52.589.406/0001-55, com sede na Rua Funchal, 418, Andar 32, Vila Olímpia, São Paulo/SP, CEP 04551-060, está comprometida com a proteção da privacidade e dos dados pessoais de seus usuários, em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).</p>
+
+          <h6>1. Coleta de Dados</h6>
+          <p>Coletamos apenas as informações necessárias para a prestação de nossos serviços e para o cumprimento de obrigações legais e regulatórias. Os dados podem ser coletados por meio de formulários de contato, e-mails ou interações diretas com o fundo.</p>
+
+          <h6>2. Finalidade do Tratamento</h6>
+          <p>Os dados pessoais coletados são utilizados para:</p>
+          <ul>
+            <li>Responder a solicitações e dúvidas enviadas pelos usuários;</li>
+            <li>Cumprir obrigações legais, regulatórias e contratuais;</li>
+            <li>Enviar comunicações institucionais relacionadas ao fundo;</li>
+            <li>Melhorar a experiência de navegação em nosso site.</li>
+          </ul>
+
+          <h6>3. Compartilhamento de Dados</h6>
+          <p>Não compartilhamos dados pessoais com terceiros, exceto quando necessário para o cumprimento de obrigações legais, regulatórias ou mediante consentimento expresso do titular.</p>
+
+          <h6>4. Direitos do Titular</h6>
+          <p>Nos termos da LGPD, o titular dos dados tem direito a:</p>
+          <ul>
+            <li>Confirmar a existência de tratamento de seus dados;</li>
+            <li>Acessar, corrigir ou atualizar seus dados;</li>
+            <li>Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+            <li>Revogar o consentimento a qualquer momento;</li>
+            <li>Solicitar informações sobre o compartilhamento de dados.</li>
+          </ul>
+
+          <h6>5. Segurança</h6>
+          <p>Adotamos medidas técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados, situações acidentais ou ilícitas de destruição, perda, alteração, comunicação ou difusão.</p>
+
+          <h6>6. Cookies</h6>
+          <p>Nosso site pode utilizar cookies para melhorar a experiência do usuário. O usuário pode gerenciar as configurações de cookies diretamente em seu navegador.</p>
+
+          <h6>7. Contato</h6>
+          <p>Para exercer seus direitos ou esclarecer dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail <strong>contato@meritodtvm.com.br</strong> ou pelo telefone <strong>(11) 3386-2555</strong>.</p>
+
+          <p class="mt-4"><em>Última atualização: 2025.</em></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-accent" data-bs-dismiss="modal">Entendi</button>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
-</section>
 
-<section id="cadastro">
-<div class="container">
-  <h2>Dados cadastrais</h2>
-  <div class="grid">
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <div class="info">
-      <small>CNPJ</small>
-      <strong>01.095.214/0001-51</strong>
-      <br>
-      <button onclick="copiarCNPJ()">Copiar CNPJ</button>
-    </div>
+  <script>
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
 
-    <div class="info">
-      <small>Razão social</small>
-      <strong>Detronic Energia Investimentos
-      e Participações S.A.</strong>
-    </div>
+    revealElements.forEach(el => revealObserver.observe(el));
 
-    <div class="info">
-      <small>Natureza jurídica</small>
-      <strong>2054 - Sociedade Anônima Fechada</strong>
-    </div>
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.padding = '0.6rem 0';
+        navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+      } else {
+        navbar.style.padding = '1rem 0';
+        navbar.style.boxShadow = 'none';
+      }
+    });
 
-    <div class="info">
-      <small>Data de abertura</small>
-      <strong>15/03/1996</strong>
-    </div>
-
-    <div class="info">
-      <small>Capital social informado</small>
-      <strong>R$ 395.000,00</strong>
-    </div>
-
-    <div class="info">
-      <small>Estabelecimento</small>
-      <strong>Matriz</strong>
-    </div>
-
-    <div class="info">
-      <small>Regime</small>
-      <strong>Não optante pelo Simples Nacional,
-      conforme consulta encontrada</strong>
-    </div>
-
-    <div class="info">
-      <small>País</small>
-      <strong>Brasil</strong>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<section id="atividade">
-<div class="container">
-  <h2>Atividade econômica</h2>
-  <div class="card">
-    <h3>Holding de instituições não financeiras</h3>
-    <p><strong>CNAE:</strong> 6462-0/00</p>
-    <p>
-      A classificação corresponde à atividade de
-      holdings de instituições não financeiras.
-      Essa classificação identifica a atividade
-      econômica principal cadastrada, não sendo
-      suficiente, isoladamente, para descrever
-      todos os serviços efetivamente prestados.
-    </p>
-  </div>
-</div>
-</section>
-
-<section id="contato">
-<div class="container">
-  <h2>Endereço e canais cadastrais</h2>
-
-  <div class="card">
-    <h3>Endereço cadastrado</h3>
-    <p>
-      Rua Ministro Orozimbo Nonato, 102<br>
-      Sala 1308 A, Edifício A<br>
-      Vila da Serra<br>
-      Nova Lima - MG<br>
-      CEP 34006-053
-    </p>
-
-    <button onclick="copiarEndereco()">
-      Copiar endereço
-    </button>
-
-    <a class="btn secondary"
-       target="_blank"
-       rel="noopener"
-       href="https://www.google.com/maps/search/?api=1&query=Rua+Ministro+Orozimbo+Nonato+102+Nova+Lima+MG">
-       Ver localização
-    </a>
-
-    <hr>
-
-    <h3>Contato cadastral publicado</h3>
-
-    <p>
-      Telefone:
-      <a href="tel:+553133273543">(31) 3327-3543</a>
-    </p>
-
-    <p>
-      E-mail:
-      <a href="mailto:financeiro@detronicenergia.com">
-      financeiro@detronicenergia.com</a>
-    </p>
-
-    <a class="btn"
-       href="mailto:financeiro@detronicenergia.com">
-       Enviar e-mail
-    </a>
-
-    <a class="btn secondary"
-       href="tel:+553133273543">
-       Ligar
-    </a>
-  </div>
-</div>
-</section>
-
-<section id="consultas">
-<div class="container">
-  <h2>Consultas e informações públicas</h2>
-  <div class="card">
-    <p>
-      Consulte os dados cadastrais e confirme
-      as informações diretamente nas fontes
-      responsáveis.
-    </p>
-
-    <a class="btn"
-       target="_blank"
-       rel="noopener"
-       href="https://www.gov.br/receitafederal/pt-br">
-       Receita Federal
-    </a>
-
-    <a class="btn secondary"
-       target="_blank"
-       rel="noopener"
-       href="https://casadosdados.com.br/solucao/cnpj/detronic-energia-investimentos-e-participacoes-ltda-01095214000151">
-       Consulta cadastral
-    </a>
-  </div>
-</div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <h2 style="color:white">DETRONIC</h2>
-    <p>Identificação empresarial e informações cadastrais.</p>
-    <p>CNPJ: 01.095.214/0001-51</p>
-    <p>Nova Lima - Minas Gerais - Brasil</p>
-
-    <p class="notice" style="color:#bdc8d6">
-      Esta página é um modelo informativo independente.
-      Não constitui declaração de que seja o site oficial
-      da empresa ou de que seu responsável tenha autorização
-      para representá-la. As informações devem ser
-      confirmadas junto à Receita Federal e à própria empresa.
-    </p>
-
-    <p>© <span id="ano"></span> - Página informativa.</p>
-  </div>
-</footer>
-
-<script>
-function copiar(texto) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(texto)
-      .then(() => alert("Informação copiada!"))
-      .catch(() => alert("Não foi possível copiar."));
-  } else {
-    const campo = document.createElement("textarea");
-    campo.value = texto;
-    document.body.appendChild(campo);
-    campo.select();
-    document.execCommand("copy");
-    campo.remove();
-    alert("Informação copiada!");
-  }
-}
-
-function copiarCNPJ() {
-  copiar("01.095.214/0001-51");
-}
-
-function copiarEndereco() {
-  copiar("Rua Ministro Orozimbo Nonato, 102, Sala 1308 A, Vila da Serra, Nova Lima - MG, CEP 34006-053");
-}
-
-document.getElementById("ano").textContent =
-  new Date().getFullYear();
-</script>
-
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
